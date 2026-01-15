@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica HTML5 y JavaScript - Todos los Ejercicios</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .ejercicio {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        h2 {
+            color: #0066cc;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0052a3;
+        }
+        .resultado {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e8f4f8;
+            border-left: 4px solid #0066cc;
+            min-height: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        td {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Práctica de HTML5 y JavaScript</h1>
+
+    <!-- Ejercicio 1 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 1: Eres un Adolescente</h2>
+        <label>Ingrese su edad:</label><br>
+        <input type="number" id="edad1">
+        <button onclick="verificarEdad()">Verificar</button>
+        <div class="resultado" id="resultado1"></div>
+    </div>
+
+    <!-- Ejercicio 2 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 2: Sistema de Calificación</h2>
+        <label>Ingrese su calificación (0-20):</label><br>
+        <input type="number" id="calificacion2">
+        <button onclick="evaluarNota()">Evaluar</button>
+        <div class="resultado" id="resultado2"></div>
+    </div>
+
+    <!-- Ejercicio 3 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 3: Meses del Año</h2>
+        <label>Ingrese un número del 1 al 12:</label><br>
+        <input type="number" id="numero3" min="1" max="12">
+        <button onclick="mostrarMes()">Mostrar Mes</button>
+        <div class="resultado" id="resultado3"></div>
+    </div>
+
+    <!-- Ejercicio 4 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 4: Calculadora Básica</h2>
+        <label>Número 1:</label><br>
+        <input type="number" id="num1_4"><br>
+        <label>Número 2:</label><br>
+        <input type="number" id="num2_4"><br>
+        <label>Operador (+, -, *, /):</label><br>
+        <input type="text" id="operador4" maxlength="1">
+        <button onclick="calcularOperacion()">Calcular</button>
+        <div class="resultado" id="resultado4"></div>
+    </div>
+
+    <!-- Ejercicio 5 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 5: Año Bisiesto</h2>
+        <label>Ingrese un año:</label><br>
+        <input type="number" id="anio5">
+        <button onclick="verificarBisiesto()">Verificar</button>
+        <div class="resultado" id="resultado5"></div>
+    </div>
+
+    <!-- Ejercicio 6 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 6: Inicio de Sesión</h2>
+        <table border="1">
+            <tr>
+                <td>Usuario:</td>
+                <td><input type="text" id="usuario6"></td>
+            </tr>
+            <tr>
+                <td>Contraseña:</td>
+                <td><input type="password" id="password6"></td>
+            </tr>
+        </table>
+        <button onclick="validarLogin()">Iniciar Sesión</button>
+        <div class="resultado" id="resultado6"></div>
+    </div>
+
+    <!-- Ejercicio 7 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 7: Farmacia</h2>
+        <label>Valor de compra:</label><br>
+        <input type="number" id="valor7"><br>
+        <label>Forma de pago:</label><br>
+        <select id="pago7">
+            <option value="contado">Contado</option>
+            <option value="tarjeta">Tarjeta</option>
+        </select>
+        <button onclick="calcularFarmacia()">Calcular</button>
+        <div class="resultado" id="resultado7"></div>
+    </div>
+
+    <!-- Ejercicio 8 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 8: Casino de Dados</h2>
+        <label>Dado 1:</label><br>
+        <input type="number" id="dado1_8" min="1" max="6"><br>
+        <label>Dado 2:</label><br>
+        <input type="number" id="dado2_8" min="1" max="6"><br>
+        <label>Dado 3:</label><br>
+        <input type="number" id="dado3_8" min="1" max="6">
+        <button onclick="evaluarDados()">Evaluar</button>
+        <div class="resultado" id="resultado8"></div>
+    </div>
+
+    <!-- Ejercicio 9 -->
+    <div class="ejercicio">
+        <h2>Ejercicio 9: Tipo de Clima</h2>
+        <label>Ingrese temperatura en °C:</label><br>
+        <input type="number" id="temperatura9">
+        <button onclick="clasificarClima()">Clasificar</button>
+        <div class="resultado" id="resultado9"></div>
+    </div>
+
+    <script>
+        // Ejercicio 1: Verificar Adolescente
+        function verificarEdad() {
+            let edad = parseInt(document.getElementById("edad1").value);
+            let resultado = "";
+            
+            if (isNaN(edad)) {
+                resultado = "Por favor ingrese una edad válida";
+            } else if (edad >= 13 && edad <= 17) {
+                resultado = "Es adolescente";
+            } else {
+                resultado = "No es adolescente";
+            }
+            
+            document.getElementById("resultado1").innerText = resultado;
+        }
+
+        // Ejercicio 2: Sistema de Calificación
+        function evaluarNota() {
+            let nota = parseFloat(document.getElementById("calificacion2").value);
+            let mensaje = "";
+            
+            if (isNaN(nota)) {
+                mensaje = "Por favor ingrese una calificación válida";
+            } else if (nota < 0 || nota > 20) {
+                mensaje = "La calificación debe estar entre 0 y 20";
+            } else if (nota < 10) {
+                mensaje = "Muy bajo";
+            } else if (nota >= 10 && nota <= 13) {
+                mensaje = "Regular";
+            } else if (nota >= 14 && nota <= 17) {
+                mensaje = "Bueno";
+            } else if (nota >= 18 && nota <= 20) {
+                mensaje = "Excelente";
+            }
+            
+            document.getElementById("resultado2").innerText = mensaje;
+        }
+
+        // Ejercicio 3: Meses del Año
+        function mostrarMes() {
+            let num = parseInt(document.getElementById("numero3").value);
+            let mes = "";
+            
+            switch(num) {
+                case 1: mes = "Enero"; break;
+                case 2: mes = "Febrero"; break;
+                case 3: mes = "Marzo"; break;
+                case 4: mes = "Abril"; break;
+                case 5: mes = "Mayo"; break;
+                case 6: mes = "Junio"; break;
+                case 7: mes = "Julio"; break;
+                case 8: mes = "Agosto"; break;
+                case 9: mes = "Septiembre"; break;
+                case 10: mes = "Octubre"; break;
+                case 11: mes = "Noviembre"; break;
+                case 12: mes = "Diciembre"; break;
+                default: mes = "Número inválido (ingrese del 1 al 12)"; break;
+            }
+            
+            document.getElementById("resultado3").innerText = mes;
+        }
+
+        // Ejercicio 4: Calculadora Básica
+        function calcularOperacion() {
+            let a = parseFloat(document.getElementById("num1_4").value);
+            let b = parseFloat(document.getElementById("num2_4").value);
+            let op = document.getElementById("operador4").value;
+            let resultado = "";
+            
+            if (isNaN(a) || isNaN(b)) {
+                resultado = "Por favor ingrese números válidos";
+            } else if (op == "+") {
+                resultado = "Resultado: " + (a + b);
+            } else if (op == "-") {
+                resultado = "Resultado: " + (a - b);
+            } else if (op == "*") {
+                resultado = "Resultado: " + (a * b);
+            } else if (op == "/") {
+                if (b === 0) {
+                    resultado = "Error: No se puede dividir por cero";
+                } else {
+                    resultado = "Resultado: " + (a / b);
+                }
+            } else {
+                resultado = "Operador inválido. Use: +, -, *, /";
+            }
+            
+            document.getElementById("resultado4").innerText = resultado;
+        }
+
+        // Ejercicio 5: Año Bisiesto
+        function verificarBisiesto() {
+            let anio = parseInt(document.getElementById("anio5").value);
+            let mensaje = "";
+            
+            if (isNaN(anio)) {
+                mensaje = "Por favor ingrese un año válido";
+            } else if ((anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0)) {
+                mensaje = "El año " + anio + " es bisiesto";
+            } else {
+                mensaje = "El año " + anio + " no es bisiesto";
+            }
+            
+            document.getElementById("resultado5").innerText = mensaje;
+        }
+
+        // Ejercicio 6: Inicio de Sesión
+        function validarLogin() {
+            let usuario = document.getElementById("usuario6").value;
+            let password = document.getElementById("password6").value;
+            
+            if (usuario === "" || password === "") {
+                document.getElementById("resultado6").innerText = "Complete todos los campos";
+            } else if (usuario == "admin" && password == "12345") {
+                document.getElementById("resultado6").innerText = "Inicio de sesión correcto";
+            } else {
+                document.getElementById("resultado6").innerText = "Nombre de usuario o contraseña incorrectos";
+            }
+        }
+
+        // Ejercicio 7: Farmacia
+        function calcularFarmacia() {
+            let valor = parseFloat(document.getElementById("valor7").value);
+            let pago = document.getElementById("pago7").value;
+            
+            if (isNaN(valor) || valor <= 0) {
+                document.getElementById("resultado7").innerText = "Por favor ingrese un valor válido";
+                return;
+            }
+            
+            let total = 0;
+            let ajuste = 0;
+            let mensaje = "";
+            
+            if (pago == "contado") {
+                ajuste = valor * 0.05;
+                total = valor - ajuste;
+                mensaje = "Descuento: S/. " + ajuste.toFixed(2) + "\nTotal a pagar: S/. " + total.toFixed(2);
+            } else if (pago == "tarjeta") {
+                ajuste = valor * 0.03;
+                total = valor + ajuste;
+                mensaje = "Recargo: S/. " + ajuste.toFixed(2) + "\nTotal a pagar: S/. " + total.toFixed(2);
+            }
+            
+            document.getElementById("resultado7").innerText = mensaje;
+        }
+
+        // Ejercicio 8: Casino de Dados
+        function evaluarDados() {
+            let d1 = parseInt(document.getElementById("dado1_8").value);
+            let d2 = parseInt(document.getElementById("dado2_8").value);
+            let d3 = parseInt(document.getElementById("dado3_8").value);
+            
+            if (isNaN(d1) || isNaN(d2) || isNaN(d3)) {
+                document.getElementById("resultado8").innerText = "Por favor ingrese todos los dados";
+                return;
+            }
+            
+            if (d1 < 1 || d1 > 6 || d2 < 1 || d2 > 6 || d3 < 1 || d3 > 6) {
+                document.getElementById("resultado8").innerText = "Los dados deben estar entre 1 y 6";
+                return;
+            }
+            
+            let seises = 0;
+            if (d1 == 6) seises++;
+            if (d2 == 6) seises++;
+            if (d3 == 6) seises++;
+            
+            let mensaje = "";
+            
+            if (seises == 3) {
+                mensaje = "Excelente - ¡Los tres dados son 6!";
+            } else if (seises == 2) {
+                mensaje = "Muy bien - Dos dados son 6";
+            } else if (seises == 1) {
+                mensaje = "Regular - Un dado es 6";
+            } else {
+                mensaje = "Pésimo - Ningún dado es 6";
+            }
+            
+            document.getElementById("resultado8").innerText = mensaje;
+        }
+
+        // Ejercicio 9: Tipo de Clima
+        function clasificarClima() {
+            let temp = parseFloat(document.getElementById("temperatura9").value);
+            let clima = "";
+            
+            if (isNaN(temp)) {
+                clima = "Por favor ingrese una temperatura válida";
+            } else if (temp <= 10) {
+                clima = "Clima: Frío";
+            } else if (temp > 10 && temp <= 20) {
+                clima = "Clima: Nublado";
+            } else if (temp > 20 && temp <= 30) {
+                clima = "Clima: Caluroso";
+            } else {
+                clima = "Clima: Tropical";
+            }
+            
+            document.getElementById("resultado9").innerText = clima;
+        }
+    </script>
+</body>
+</html>
